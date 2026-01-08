@@ -1,0 +1,25 @@
+{
+  "sounds": {
+    "backgroundMusic": {
+      "file": "background.mp3",
+      "loop": true,
+      "volume": 0.5
+    },
+    "slice": {
+      "file": "slice.wav.wav",
+      "volume": 1.0
+    },
+    "gameOver": {
+      "file": "gameover.mp3.wav",
+      "volume": 0.8
+    },
+    "fruitDrop": {
+      "file": "fruitdrop.wav.wav",
+      "volume": 0.7
+    },
+    "score": {
+      "file": "score.wav.wav",
+      "volume": 1.0
+    }
+  }
+}

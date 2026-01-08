@@ -1,0 +1,14 @@
+body {
+  margin: 0;
+  text-align: center;
+  background: #ffa600;
+  color: rgb(55, 0, 0);
+  font-family: Arial;
+}
+
+canvas {
+  background: #00491a;
+  display: block;
+  margin: auto;
+  touch-action: none;
+}

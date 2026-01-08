@@ -1,0 +1,46 @@
+{
+  "sprites": [
+    {
+      "name": "apple",
+      "image": "assets/sprites/apple.png",
+      "width": 64,
+      "height": 64,
+      "frames": 1
+    },
+    {
+      "name": "banana",
+      "image": "assets/sprites/banana.png",
+      "width": 64,
+      "height": 64,
+      "frames": 1
+    },
+    {
+      "name": "cherry",
+      "image": "assets/sprites/cherry.png",
+      "width": 64,
+      "height": 64,
+      "frames": 1
+    },
+    {
+      "name": "grape",
+      "image": "assets/sprites/grape.png",
+      "width": 64,
+      "height": 64,
+      "frames": 1
+    },
+    {
+      "name": "orange",
+      "image": "assets/sprites/orange.png",
+      "width": 64,
+      "height": 64,
+      "frames": 1
+    },
+    {
+      "name": "watermelon",
+      "image": "assets/sprites/watermelon.png",
+      "width": 64,
+      "height": 64,
+      "frames": 1
+    }
+  ]
+}

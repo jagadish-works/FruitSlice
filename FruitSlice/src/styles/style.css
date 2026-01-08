@@ -1,0 +1,23 @@
+body {
+  margin: 0;
+  text-align: center;
+  background: #222;
+  color: white;
+  font-family: Arial;
+}
+
+canvas {
+  background: #111;
+  display: block;
+  margin: auto;
+  touch-action: none;
+}
+
+/* Fruit sprite styles */
+.fruit {
+  position: absolute;
+  width: 50px; /* Adjust size as needed */
+  height: 50px; /* Adjust size as needed */
+  background-size: cover;
+  pointer-events: none; /* Prevent interaction with fruit sprites */
+}

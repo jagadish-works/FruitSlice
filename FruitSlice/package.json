@@ -1,0 +1,20 @@
+{
+  "name": "FruitSlice",
+  "version": "1.0.0",
+  "description": "A fun fruit slicing game.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "live-server src",
+    "build": "webpack --mode production"
+  },
+  "dependencies": {
+    "lodash": "^4.17.21"
+  },
+  "devDependencies": {
+    "webpack": "^5.64.4",
+    "webpack-cli": "^4.9.1",
+    "live-server": "^1.2.1"
+  },
+  "author": "Your Name",
+  "license": "MIT"
+}
