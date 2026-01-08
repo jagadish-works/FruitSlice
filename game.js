@@ -1,7 +1,14 @@
 const canvas = document.getElementById("gameCanvas");
 const ctx = canvas.getContext("2d");
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight - 100;
+
+function resizeCanvas() {
+  // fill the viewport so game feels native on mobile
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+window.addEventListener('orientationchange', resizeCanvas);
 
 // Audio: load sounds.json from likely locations and provide a play helper
 let sounds = {};
@@ -92,7 +99,7 @@ let fruits = [];
 let score = 0;
 let swipe = [];
 
-let spawnInterval = setInterval(spawnFruit, 800);
+let spawnInterval = null;
 let timeLeft = 60; // seconds
 let timerInterval = null;
 let gameOver = false;
@@ -152,8 +159,29 @@ canvas.addEventListener("pointermove", e => {
 
 // start background music on first user interaction (avoids autoplay blocks)
 canvas.addEventListener('pointerdown', () => {
-  if (audioReady && sounds.backgroundMusic) playSound('backgroundMusic');
+  // start the game on first pointer interaction if not started
+  if (!gameStarted) startGame();
 });
+
+// start overlay element
+const startOverlay = document.getElementById('startOverlay');
+let gameStarted = false;
+function startGame() {
+  if (gameStarted) return;
+  gameStarted = true;
+  if (startOverlay) startOverlay.style.display = 'none';
+  ensureUI();
+  startTimer();
+  spawnInterval = setInterval(spawnFruit, 800);
+  gameLoop();
+  // try to play background music now that we have a user gesture
+  if (audioReady && sounds.backgroundMusic) playSound('backgroundMusic');
+}
+
+if (startOverlay) {
+  startOverlay.addEventListener('pointerdown', (e) => { e.preventDefault(); startGame(); });
+  startOverlay.addEventListener('touchstart', (e) => { e.preventDefault(); startGame(); });
+}
 
 function ensureUI() {
   let hud = document.getElementById('hud');
@@ -272,7 +300,10 @@ function gameLoop() {
   }
 }
 
-// start UI, timer and loop
-ensureUI();
-startTimer();
-gameLoop();
+// show start overlay until user interaction
+if (!gameStarted && startOverlay) {
+  startOverlay.style.display = 'flex';
+} else if (!gameStarted) {
+  // fallback: start immediately when no overlay present
+  startGame();
+}
